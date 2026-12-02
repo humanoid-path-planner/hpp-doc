@@ -124,14 +124,6 @@ endforeach(PKG ${SETUP_DOC_PKG})
 
 config_files(doc/main.dox doc/doxygenLayout.xml)
 
-add_custom_command(
-    OUTPUT ${CMAKE_BINARY_DIR}/graphDep.dot
-    COMMAND
-        ${CMAKE_SOURCE_DIR}/scripts/packageDep --quiet --output
-        ${CMAKE_BINARY_DIR}/graphDep.dot ${SETUP_DOC_PKG}
-)
-add_custom_target(generate-html ALL DEPENDS graphDep.dot)
-
 install(
     FILES
         doc/index.html
